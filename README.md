@@ -1,33 +1,16 @@
- Project Jeevan
-Predict. Prepare. Protect.
-Project Jeevan is a Nepal-focused disaster awareness and risk monitoring platform designed to help people access disaster-related information in a simple and understandable way.
+# React + Vite
 
-Objectives
-- Visualize disaster-prone areas of Nepal through an interactive map.
-- Provide weather and rainfall information.
-- Display disaster alerts and relevant updates.
-- Explore AI/ML-based flood and landslide risk estimation.
-- Provide emergency preparedness and safety guidelines.
-- Support both English and Nepali languages.
-  
- Initial Focus
-The initial development will focus on:
-- Floods
-- Landslides
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
- Planned Technologies
-- Frontend: React.js
-- Backend: Node.js and Express.js
-- Database: MongoDB
-- Maps: Interactive map / 3D terrain visualization
-- AI/ML: Python and machine learning
+Currently, two official plugins are available:
 
-Disclaimer
-Project Jeevan is an educational and research-oriented project. Experimental risk estimates will not replace official disaster warnings or emergency services.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Contributors
-- Sudarshan Baral
-- Sandesh Regmi
+## React Compiler
 
-*Predict. Prepare. Protect.*
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
