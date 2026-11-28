@@ -1,12 +1,19 @@
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Dashboard from "./components/Dashboard";
+import DisasterMap from "./components/DisasterMap";
 
 function App() {
   return (
     <>
       <Navbar />
-      <Hero />
+
+      <main>
+        <Hero />
+        <Dashboard />
+        <DisasterMap />
+      </main>
     </>
   );
 }
