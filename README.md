@@ -1,16 +1,28 @@
-# React + Vite
+# Project Jeevan (जीवन)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time disaster monitoring and emergency dispatch web interface built for Nepal. Project Jeevan combines an interactive full-screen dark map with a bilingual (English / Nepali) reporting system to help communities and responders track floods, landslides, earthquakes, and fires.
 
-Currently, two official plugins are available:
+## Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Full-Screen Spatial Map:** Interactive Leaflet map centered on Nepal with custom radar-style incident markers and instant pan-to-location focus.
+- **Bilingual Interface (EN / NP):** One-click toggle between English and Nepali across the entire dashboard, safety guidelines, and incident reporting form.
+- **Live Incident Reporting:** Citizens can submit emergency reports with disaster category, district, landmark details, browser GPS coordinates, and photo/video evidence previews.
+- **Search & Category Filtering:** Filter active incidents by disaster type (`Flood`, `Landslide`, `Earthquake`, `Fire`) or search directly by district and place name.
+- **Regional Risk Index & Safety Protocols:** District-level risk indicators alongside actionable survival checklists and Nepal emergency helpline numbers (`100`, `101`, `102`, `1149`).
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React (Vite), CSS3 (Glassmorphic Spatial HUD)
+- **Mapping:** Leaflet, React-Leaflet, OpenStreetMap
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+src/
+├── components/
+│   ├── DisasterMap.jsx     # Interactive Leaflet map, custom pins, and fly-to camera controls
+│   ├── DisasterMap.css     # Map dark theme filters, radar pin animations, and popup styles
+│   └── ReportModal.jsx     # Bilingual incident submission modal with GPS and media preview
+├── App.jsx                 # Main HUD layout, live search, category filters, and state management
+├── App.css                 # Translucent glass panels, responsive grid, and modal styling
+└── main.jsx                # Application entry point
