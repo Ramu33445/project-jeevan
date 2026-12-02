@@ -1,286 +1,108 @@
-
-.disaster-map-section {
-  padding: 110px 8%;
-  background: #0b1018;
-}
-
-.map-container {
-  max-width: 1500px;
-  margin: auto;
-}
-
-.map-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 25px;
-  margin-bottom: 35px;
-}
-
-.map-section-tag {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #fbbf24;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.map-heading h2 {
-  color: #f9fafb;
-  font-size: clamp(34px, 4vw, 48px);
-  letter-spacing: -1.5px;
-  margin-bottom: 13px;
-}
-
-.map-heading h2 span {
-  color: #f59e0b;
-}
-
-.map-heading p {
-  color: #9ca3af;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.map-status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #fbbf24;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  border: 1px solid rgba(245,158,11,0.2);
-  border-radius: 7px;
-  padding: 11px 15px;
-  white-space: nowrap;
-}
-
-.map-status span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f59e0b;
-}
-
-.map-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.map-filters {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-.map-filters button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 15px;
-  color: #9ca3af;
-  background: #131c29;
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 7px;
-  font-size: 11px;
-  transition: 0.3s ease;
-}
-
-.map-filters button:hover,
-.map-filters button.active {
-  color: #fbbf24;
-  background: rgba(245,158,11,0.09);
-  border-color: rgba(245,158,11,0.35);
-}
-
-.location-count {
-  color: #71717a;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.jeevan-map {
+.map-wrapper {
+  position: relative;
   width: 100%;
-  height: 550px;
-  overflow: hidden;
-  border: 1px solid rgba(245,158,11,0.2);
-  border-radius: 12px;
-  background: #101722;
+  height: 100%;
+}
+
+.leaflet-box,
+.leaflet-container {
+  width: 100%;
+  height: 100% !important;
+  background: #090b0e;
+}
+
+/* Custom modern non-key tile mapping invert dark mode filters */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(60%) contrast(100%);
+}
+
+.map-control-subhud {
+  position: absolute;
+  top: 80px;
+  right: 16px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.map-pill-badge {
+  padding: 6px 12px;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+/* Rounded radar glow indicators as custom pin on leaflet Map overlay */
+.jeevan-pin-wrap {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jeevan-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
   position: relative;
 }
 
-.jeevan-map .leaflet-container {
-  width: 100%;
-  height: 100%;
-  background: #101722;
-  font-family: Inter, sans-serif;
-}
-
-.leaflet-control-zoom a {
-  color: #fbbf24 !important;
-  background: #101722 !important;
-  border-color: rgba(245,158,11,0.2) !important;
-}
-
-.leaflet-control-layers {
-  color: #e5e7eb !important;
-  background: #101722 !important;
-  border: 1px solid rgba(245,158,11,0.2) !important;
-}
-
-.leaflet-control-layers label {
-  font-size: 11px;
-}
-
-.leaflet-control-attribution {
-  font-size: 9px !important;
-}
-
-/* MAP MARKERS */
-
-.jeevan-marker-wrapper {
-  background: transparent;
-  border: none;
-}
-
-.jeevan-marker {
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--marker-color);
+.jeevan-pin::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(11,16,24,0.9);
-  box-shadow: 0 0 15px var(--marker-color);
+  background: inherit;
+  opacity: 0.25;
+  animation: radar-ping 1.5s infinite;
 }
 
-.jeevan-marker span {
-  width: 7px;
-  height: 7px;
-  background: var(--marker-color);
-  border-radius: 50%;
-  animation: marker-pulse 1.8s infinite;
+.pin-popup {
+  min-width: 180px;
+  font-family: inherit;
 }
 
-@keyframes marker-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.6);
-    opacity: 0.5;
-  }
+.pin-popup strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+  color: #1e293b;
 }
 
-/* POPUP */
-
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  color: #e5e7eb;
-  background: #101722;
-  border: 1px solid rgba(245,158,11,0.2);
-}
-
-.leaflet-popup-content {
-  margin: 14px;
-}
-
-.jeevan-popup {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 160px;
-}
-
-.jeevan-popup strong {
-  color: #fbbf24;
-  font-size: 14px;
-}
-
-.jeevan-popup span {
-  color: #e5e7eb;
-  font-size: 11px;
-}
-
-.jeevan-popup p {
-  color: #9ca3af;
+.pin-type {
+  display: inline-block;
   font-size: 10px;
-  line-height: 1.5;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-bottom: 6px;
 }
 
-.jeevan-popup small {
-  color: #f59e0b;
-  font-size: 9px;
+.pin-type.flood { background: rgba(59, 130, 246, 0.1); color: #2563eb; }
+.pin-type.landslide { background: rgba(225, 29, 72, 0.1); color: #be123c; }
+.pin-type.earthquake { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+.pin-type.fire { background: rgba(249, 115, 22, 0.1); color: #ea580c; }
+
+.pin-popup p {
+  margin: 0 0 6px 0;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.35;
 }
 
-/* LEGEND */
-
-.map-legend {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-  padding: 22px 5px;
-}
-
-.map-legend div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #a1a1aa;
-  font-size: 11px;
-}
-
-.map-legend div > span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
-.map-legend svg {
-  color: #d4d4d8;
-}
-
-.map-disclaimer {
-  color: #71717a;
-  font-size: 9px;
-  letter-spacing: 1px;
-  line-height: 1.6;
-}
-
-@media (max-width: 700px) {
-  .disaster-map-section {
-    padding: 75px 6%;
-  }
-
-  .map-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .jeevan-map {
-    height: 420px;
-  }
-
-  .map-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .map-filters button {
-    padding: 9px 11px;
-    font-size: 10px;
-  }
-
-  .map-legend {
-    gap: 15px;
-  }
+.pin-popup small {
+  color: #64748b;
+  font-size: 10.5px;
 }
